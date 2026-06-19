@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jack's Tojonirina | Filmmaker Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+    overflow-x:hidden;
+}
+
+/* ================= HERO (UPDATED ONLY BACKGROUND SYSTEM) ================= */
+
+.hero{
+    width:100%;
+    height:85vh;
+    position:relative;
+    overflow:hidden;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 7%;
+}
+
+/* SLIDER LAYER */
+.hero-slider{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+}
+
+/* each slide */
+.hero-slide{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background-size:cover;
+    background-position:center;
+
+    opacity:0;
+    transform:translateX(-100%);
+    transition: all 1.5s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* active slide */
+.hero-slide.active{
+    opacity:1;
+    transform:translateX(0);
+    z-index:1;
+}
+
+/* previous slide (exit to right) */
+.hero-slide.prev{
+    opacity:0;
+    transform:translateX(100%);
+}
+
+/* keep gradient overlay EXACTLY like yours */
+.hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        90deg,
+        rgba(0,0,0,.92) 10%,
+        rgba(0,0,0,.55) 50%,
+        rgba(0,0,0,.1) 100%
+    );
+    z-index:2;
+    pointer-events:none;
+}
+
+/* content stays above slides */
+.hero-content,
+.software-stack{
+    position:relative;
+    z-index:3;
+}
+
+/* ================= REST (UNCHANGED) ================= */
+
+.hero-content{
+    max-width:1050px;
+    margin-top:300px;
+    margin-bottom:300px;
+    line-height: 1.7;
+}
+
+.hero h1{
+    color:white;
+    font-size:4.8rem;
+    font-weight:800;
+    line-height:1;
+    margin-bottom:20px;
+}
+
+.hero p{
+    color:#e6e6e6;
+    font-size:1.1rem;
+    line-height:1.8;
+}
+
+.social-links{
+    display:flex;
+    gap:15px;
+    margin-top:50px;
+}
+
+.social-links img{
+    width:40px;
+    height:40px;
+    object-fit:contain;
+    transition:.6s;
+}
+
+.social-links img:hover{
+    transform:translateY(-5px) scale(1.1);
+}
+
+.software-stack{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.software-stack img{
+    width:50px;
+    height:50px;
+    object-fit:contain;
+    transition:.6s;
+}
+
+.software-stack img:hover{
+    transform:translateX(-8px) scale(1.1);
+}
+
+/* ================= SECTION ================= */
+
+.projects{
+    padding:80px 7%;
+}
+
+.section-title{
+    font-size:2.3rem;
+    margin-bottom:40px;
+    font-weight:700;
+}
+
+.portfolio-layout{
+    display:grid;
+    grid-template-columns:260px 1fr;
+    gap:40px;
+}
+
+.tree-menu{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.tree-menu button{
+    background:white;
+    border:none;
+    padding:18px;
+    border-radius:14px;
+    cursor:pointer;
+    font-weight:600;
+    text-align:left;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:.6s;
+}
+
+.tree-menu button:hover{
+    background:#ff9900;
+    color:white;
+    transform:translateX(8px);
+}
+
+.project-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+    transition:.7s;
+    animation:fadeUp .6s ease;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.thumbnail{
+    position:relative;
+}
+
+.thumbnail img{
+    width:100%;
+    display:block;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,.75), rgba(0,0,0,.1));
+}
+
+.video-title{
+    position:absolute;
+    bottom:15px;
+    left:15px;
+    color:white;
+    font-size:1.2rem;
+    font-weight:700;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card-content p{
+    color:#666;
+    margin-bottom:15px;
+    line-height:1.6;
+}
+
+.btn{
+    display:inline-block;
+    padding:10px 22px;
+    background:#111;
+    color:white;
+    border-radius:30px;
+    text-decoration:none;
+    transition:.6s;
+}
+
+.btn:hover{
+    background:#ff9900;
+}
+
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+@media(max-width:900px){
+    .hero h1{font-size:3rem;}
+    .hero{flex-direction:column;justify-content:center;gap:30px;text-align:left;}
+    .portfolio-layout{grid-template-columns:1fr;}
+}
+
+/* ================= FOOTER ================= */
+
+.footer{
+    text-align:center;
+    padding:40px;
+    color:#777;
+    background:white;
+    margin-top:50px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+
+<!-- BACKGROUND SLIDER -->
+<div class="hero-slider">
+
+    <div class="hero-slide active" style="background-image:url('C:/Users/LENOVO T460s/Documents/Edit/Photos/Perfect wall.png')"></div>
+    <div class="hero-slide active" style="background-image:url('C:/Users/LENOVO T460s/Documents/Edit/Photos/IMG_20250403_091933.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('C:/Users/LENOVO T460s/Documents/Edit/Photos/IMG_0846.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('C:/Users/LENOVO T460s/Documents/Edit/Photos/IMG_1289.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('C:/Users/LENOVO T460s/Documents/Edit/Photos/IMG_20230507_125625.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('C:/Users/LENOVO T460s/Documents/Edit/Photos/Chess2.jpg')"></div>
+
+</div>
+
+<div class="hero-content">
+
+<h1>Jack's</h1>
+
+<h1> Tojonirina</h1>h1>
+
+<p>
+  
+<p>
+
+<p>
+A passionate Malagasy videographer, video editor, and content creator. 
+<p>
+
+<p>
+I craft visual content and storytelling. I have become unstoppable in learning anything visual since I stepped into the world of multimedia.
+</p>
+
+<p>
+It brings me the motivation to keep pushing beyond my limits while continuously training new things.
+</p>
+
+<div class="social-links">
+
+<a href="https://www.linkedin.com/in/tojonirina-tojonirina-jacquis-b982172b0" target="_blank">
+<img src="C:/Users/LENOVO T460s/Documents/Edit/Photos/LOGO JAX/linkedin-icon-logo-png-transparent.png">
+</a>
+
+<a href="https://instagram.com/jackstojonirina" target="_blank">
+<img src="C:/Users/LENOVO T460s/Documents/Edit/Photos/LOGO JAX/Instagram_icon.png">
+</a>
+
+<a href="https://facebook.com/jacks.tujuniran" target="_blank">
+<img src="C:/Users/LENOVO T460s/Documents/Edit/Photos/LOGO JAX/Facebook_f_logo_(2021).svg.png">
+</a>
+
+<a href="https://www.youtube.com/channel/UCU481Q-dpd4v02rwUt8GBWQ" target="_blank">
+<img src="C:/Users/LENOVO T460s/Documents/Edit/Photos/LOGO JAX/youtube.png">
+</a>
+
+</div>
+
+</div>
+
+<div class="software-stack">
+
+<img src="C:/Users/LENOVO T460s/Documents/Edit/Photos/LOGO JAX/Adobe_Premiere_Pro_CC_icon.svg.png">
+<img src="C:/Users/LENOVO T460s/Documents/Edit/Photos/LOGO JAX/Adobe_Illustrator_CC_icon.svg.png">
+<img src="C:/Users/LENOVO T460s/Documents/Edit/Photos/LOGO JAX/Capcut_icon.png">
+<img src="C:/Users/LENOVO T460s/Documents/Edit/Photos/LOGO JAX/Blender_logo_no_text.svg.png">
+
+</div>
+
+</section>
+
+<!-- PROJECTS (UNCHANGED) -->
+<section class="projects">
+<h2 class="section-title">Video Portfolio</h2>
+
+<div class="portfolio-layout">
+
+<div class="tree-menu">
+<button onclick="loadCategory('editing')">Video editing demo</button>
+<button onclick="loadCategory('filming')">My short films</button>
+<button onclick="loadCategory('documentary')">Wild videography and documentary</button>
+<button onclick="loadCategory('collab')">Collaboration</button>
+</div>
+
+<div id="videoContainer" class="project-grid"></div>
+
+</div>
+</section>
+
+<script>
+
+/* ================= HERO SLIDER LOGIC ================= */
+
+const slides = document.querySelectorAll(".hero-slide");
+let index = 0;
+
+function showSlide(nextIndex, direction = "left") {
+
+    slides[index].classList.remove("active");
+    slides[index].classList.add("prev");
+
+    index = nextIndex;
+
+    slides[index].classList.remove("prev");
+    slides[index].classList.add("active");
+}
+
+/* change every 3 seconds */
+setInterval(() => {
+    let next = (index + 1) % slides.length;
+    showSlide(next);
+}, 5000);
+
+/* ================= PROJECTS (UNCHANGED) ================= */
+
+const categories = {
+editing:{videos:[
+{title:"Travel & Holiday",url:"https://youtu.be/_LTZGVZxai4",thumb:"https://img.youtube.com/vi/_LTZGVZxai4/maxresdefault.jpg",desc:"Holidays full of unforgettable moments, let's create."},
+{title:"Social media",url:"https://youtube.com/shorts/SoSD7lRnD7U",thumb:"https://img.youtube.com/vi/SoSD7lRnD7U/maxresdefault.jpg",desc:"Creative visual editing for your short-form content"},
+{title:"Podcast",url:"https://youtu.be/usIvfrwtHE0",thumb:"https://img.youtube.com/vi/usIvfrwtHE0/maxresdefault.jpg",desc:"Distributed podcast with a compelling visual element."},
+{title:"Cinematic",url:"https://youtu.be/I2KDUr3qERw",thumb:"https://img.youtube.com/vi/I2KDUr3qERw/maxresdefault.jpg",desc:"Using cinematic soundscapes and visual footage."},
+{title:"Wedding event",url:"https://https://youtu.be/xoyiMTZJ9rA",thumb:"https://img.youtube.com/vi/xoyiMTZJ9rA/maxresdefault.jpg",desc:"Every wedding deserves a unique love story."}
+]},
+filming:{videos:[
+{title:"Escaping the boring city",url:"https://youtu.be/lryOTTJqsLQ",thumb:"https://img.youtube.com/vi/lryOTTJqsLQ/maxresdefault.jpg",desc:"Sharing moments from city noise to peaceful places."},
+{title:"Stranger Things",url:"https://youtu.be/MMB3RLZ5T_Q",thumb:"https://img.youtube.com/vi/MMB3RLZ5T_Q/maxresdefault.jpg",desc:"Short film inspired by the Stranger Things series."}
+]},
+documentary:{videos:[
+{title:"Wild specie documentary",url:"https://youtu.be/E-14R2wKdYU",thumb:"https://img.youtube.com/vi/E-14R2wKdYU/maxresdefault.jpg",desc:"A short documentary on reproduction of the giraffe beetle of Madagascar."},
+{title:"Wild videography",url:"https://youtu.be/AiEjrUKbr4Q",thumb:"https://img.youtube.com/vi/AiEjrUKbr4Q/maxresdefault.jpg",desc:"Peaceful nature and wildlife life in the rainforests of Madagascar."}
+]},
+collab:{videos:[
+{title:"Travel adventure",url:"https://web.facebook.com/share/v/1BSNuqfocD/",thumb:"C:/Users/LENOVO T460s/Documents/Edit/Photos/Ranomafana.png",desc:"Captured moments from a journey to Ranomafana, shared through storytelling."},
+{title:"Workshop Recap",url:"https://web.facebook.com/share/v/1HNFH9WJBj/",thumb:"C:/Users/LENOVO T460s/Documents/Edit/Photos/TandT.png",desc:"A visual recap highlighting key moments from workshop event."}
+]}
+};
+
+function loadCategory(category){
+const container = document.getElementById("videoContainer");
+container.innerHTML = "";
+
+categories[category].videos.forEach(video=>{
+container.innerHTML += `
+<div class="card">
+<div class="thumbnail">
+<img src="${video.thumb}">
+<div class="overlay"></div>
+<div class="video-title">${video.title}</div>
+</div>
+<div class="card-content">
+<p>${video.desc}</p>
+<a class="btn" href="${video.url}" target="_blank">Watch Project</a>
+</div>
+</div>
+`;
+});
+}
+
+loadCategory('editing');
+
+</script>
+
+<footer class="footer">
+<p>
+    © 2025 Tojonirina Fenonaina (Jack's)
+<p>
+
+</p>
+Email : fenouchiha@gmail.com
+<p>
+
+</p>
+Phone : +261 38 33 475 90
+</p>     
+
+</footer>
+
+</body>
+</html>
